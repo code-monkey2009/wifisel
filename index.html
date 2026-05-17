@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WİFİ</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.active{
+    display:flex;
+}
+
+img{
+    width:90%;
+    max-width:420px;
+    border-radius:20px;
+    margin:20px 0;
+    object-fit:cover;
+    box-shadow:0 0 25px rgba(255,255,255,0.08);
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+p{
+    color:#cfcfcf;
+    max-width:500px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+button{
+    padding:15px 28px;
+    border:none;
+    border-radius:15px;
+    background:white;
+    color:black;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.fade{
+    animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ -->
+
+<div class="page active fade" id="page1">
+
+    <h1>🔊 sesi aç azcık</h1>
+
+    <p>
+        Okuldaki wifiyi buldum dedim ki neden halkımız yararlanmasın.
+                Bedava internet var işte hayrına kullan
+    </p>
+
+    <button onclick="openPage2()">
+         sesi açtıysan tıkla 
+    </button>
+
+</div>
+
+<!-- SAYFA 2 -->
+
+<div class="page fade" id="page2">
+
+    <h1>ŞAKALANDINIZZZZZ
+        Okulda normal internet yok wifi mi olcak
+    </h1>
+
+    <img src="images.jpeg">
+
+    <p>
+    Ama ya varsa, bas butona bakalım vardır belkii
+    </p>
+
+    <button onclick="openPage3()">
+        
+    </button>
+
+</div>
+
+<!-- SAYFA 3 -->
+
+<div class="page fade" id="page3">
+
+    <h1>TEKRAR ŞAKALANDINIZZZ</h1>
+
+    <img src="leylasakınol.jpeg">
+
+    <p>
+        Hem internet olsa babamın hayrına mı verecem interneti lan
+    </p>
+
+    <button onclick="openPage4()">
+        Böyle bi siteye girdiğine pişman olduğuna eminim krdsm
+        kusura bakma birilerini şakalamam lazımdı bu ay sana denk geldiii 
+    </button>
+
+</div>
+
+<!-- SON SAYFA -->
+
+<div class="page fade" id="page4">
+
+    <h1></h1>
+
+    <img src="ismailll.jpeg">
+
+    <p>
+     Biraz dalga geçtim gibi oldu seninle de ama kusura bakma
+     Haqqını helal et kardeess
+    </p>
+
+</div>
+
+<!-- SESLER -->
+
+<audio id="audio1" loop>
+    <source src="amongus.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="audio2" loop>
+    <source src="tezgah-lan-bu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const audio1 = document.getElementById("audio1");
+const audio2 = document.getElementById("audio2");
+
+function hideAll(){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+}
+
+function openPage2(){
+
+    hideAll();
+
+    document.getElementById("page2").classList.add("active");
+
+    audio1.play();
+
+}
+
+function openPage3(){
+
+    hideAll();
+
+    document.getElementById("page3").classList.add("active");
+
+    audio1.pause();
+
+    audio2.play();
+
+}
+
+function openPage4(){
+
+    hideAll();
+
+    document.getElementById("page4").classList.add("active");
+
+    audio2.pause();
+
+}
+
+</script>
+
+</body>
+</html>
